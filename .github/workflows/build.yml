@@ -33,6 +33,3 @@ jobs:
         with:
           name: AbyssClient-JARs
           path: build/libs/*.jar
-```[cite: 5]
-
-Nếu bạn đang dùng điện thoại hoặc muốn làm gọn hơn nữa, bạn có thể tạo trước `build.gradle`, `gradle.properties`, `settings.gradle` và `.github/workflows/build.yml` rồi bấm build thử để xem log[cite: 5]. Nếu gặp lỗi ở bước nào (ví dụ không thấy nút tạo file hoặc job trên Actions bị đỏ), hãy chụp ảnh hoặc dán log lỗi để mình chỉ cách xử lý tiếp.
