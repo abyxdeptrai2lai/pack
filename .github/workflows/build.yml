@@ -1,0 +1,38 @@
+name: Build AbyssClient (Fabric 1.21.1)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Mod JAR
+        run: gradle build --no-daemon
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AbyssClient-JARs
+          path: build/libs/*.jar
+```[cite: 5]
+
+Nếu bạn đang dùng điện thoại hoặc muốn làm gọn hơn nữa, bạn có thể tạo trước `build.gradle`, `gradle.properties`, `settings.gradle` và `.github/workflows/build.yml` rồi bấm build thử để xem log[cite: 5]. Nếu gặp lỗi ở bước nào (ví dụ không thấy nút tạo file hoặc job trên Actions bị đỏ), hãy chụp ảnh hoặc dán log lỗi để mình chỉ cách xử lý tiếp.
