@@ -1,0 +1,26 @@
+{
+  "mappings": {
+    "abyss/client/mixin/ClientCommonNetworkHandlerMixin": {
+      "sendPacket(Lnet/minecraft/network/packet/Packet;)V": "Lnet/minecraft/class_8673;method_52787(Lnet/minecraft/class_2596;)V"
+    },
+    "abyss/client/mixin/ClientPlayerEntityMixin": {
+      "tick": "Lnet/minecraft/class_746;method_5773()V"
+    },
+    "abyss/client/mixin/KeyboardHandler": {
+      "onKey": "Lnet/minecraft/class_309;method_1466(JIIII)V"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "abyss/client/mixin/ClientCommonNetworkHandlerMixin": {
+        "sendPacket(Lnet/minecraft/network/packet/Packet;)V": "Lnet/minecraft/class_8673;method_52787(Lnet/minecraft/class_2596;)V"
+      },
+      "abyss/client/mixin/ClientPlayerEntityMixin": {
+        "tick": "Lnet/minecraft/class_746;method_5773()V"
+      },
+      "abyss/client/mixin/KeyboardHandler": {
+        "onKey": "Lnet/minecraft/class_309;method_1466(JIIII)V"
+      }
+    }
+  }
+}

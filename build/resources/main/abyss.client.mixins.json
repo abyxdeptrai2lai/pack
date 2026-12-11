@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "abyss.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ClientPlayNetworkHandlerMixin",
+    "ClientPlayerEntityMixin"
+  ],
+  "client": [
+    "KeyboardHandler",
+    "ClientCommonNetworkHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
