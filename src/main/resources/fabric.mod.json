@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "abyssclient",
+  "version": "${version}",
+  "name": "ABYSS CLIENT",
+  "description": "The Ultimate 1.21.1 Combat Client built for ABYX",
+  "authors": ["ABYX"],
+  "contact": {
+    "homepage": "https://github.com/Abyx/AbyssClient"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "abyss.client.AbyssClient"
+    ]
+  },
+  "mixins": [
+    "abyss.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
