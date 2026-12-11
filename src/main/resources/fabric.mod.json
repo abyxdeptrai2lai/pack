@@ -4,7 +4,9 @@
   "version": "${version}",
   "name": "ABYSS CLIENT",
   "description": "The Ultimate 1.21.1 Combat & Utility Client built for ABYX",
-  "authors": ["ABYX"],
+  "authors": [
+    "ABYX"
+  ],
   "contact": {
     "homepage": "https://github.com/abyxdeptrai2lai/pack"
   },
@@ -21,7 +23,6 @@
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",
-    "java": ">=21",
-    "fabric-api": "*"
+    "java": ">=21"
   }
 }
