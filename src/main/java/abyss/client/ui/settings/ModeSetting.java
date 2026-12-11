@@ -10,8 +10,8 @@ public class ModeSetting extends Setting {
     public ModeSetting(String name, String defaultMode, String... modes) {
         super(name, true);
         this.modes = Arrays.asList(modes);
-        this.index = this.modes.indexOf(defaultMode);
-        if (this.index < 0) this.index = 0;
+        int found = this.modes.indexOf(defaultMode);
+        this.index = Math.max(0, found);
     }
 
     public String getMode() {

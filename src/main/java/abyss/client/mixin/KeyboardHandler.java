@@ -1,5 +1,6 @@
 package abyss.client.mixin;
 
+import abyss.client.module.Module;
 import abyss.client.module.ModuleManager;
 import abyss.client.ui.ClickGUI;
 import net.minecraft.client.MinecraftClient;
@@ -18,7 +19,7 @@ public class KeyboardHandler {
             if (key == GLFW.GLFW_KEY_P) {
                 mc.setScreen(new ClickGUI());
             } else {
-                for (var m : ModuleManager.modules) {
+                for (Module m : ModuleManager.modules) {
                     if (m.getKey() == key) {
                         m.toggle();
                     }

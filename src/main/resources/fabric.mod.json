@@ -3,10 +3,10 @@
   "id": "abyssclient",
   "version": "${version}",
   "name": "ABYSS CLIENT",
-  "description": "The Ultimate 1.21.1 Combat Client built for ABYX",
+  "description": "The Ultimate 1.21.1 Combat & Utility Client built for ABYX",
   "authors": ["ABYX"],
   "contact": {
-    "homepage": "https://github.com/Abyx/AbyssClient"
+    "homepage": "https://github.com/abyxdeptrai2lai/pack"
   },
   "license": "MIT",
   "environment": "*",

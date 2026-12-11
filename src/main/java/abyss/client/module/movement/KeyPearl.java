@@ -21,11 +21,14 @@ public class KeyPearl extends Module {
         boolean isTabPressed = GLFW.glfwGetKey(mc.getWindow().getHandle(), GLFW.GLFW_KEY_TAB) == GLFW.GLFW_PRESS;
 
         if (isTabPressed && !pressedLastFrame) {
-            if (mc.player.getItemCooldownManager().isCoolingDown(Items.ENDER_PEARL.getDefaultStack())) return;
+            if (mc.player.getItemCooldownManager().isCoolingDown(Items.ENDER_PEARL)) {
+                pressedLastFrame = isTabPressed;
+                return;
+            }
 
             int pearlSlot = -1;
             for (int i = 0; i < 9; i++) {
-                if (mc.player.getInventory().getStack(i).getItem() == Items.ENDER_PEARL) {
+                if (mc.player.getInventory().getStack(i).isOf(Items.ENDER_PEARL)) {
                     pearlSlot = i;
                     break;
                 }

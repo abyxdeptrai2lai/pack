@@ -8,11 +8,11 @@ import java.util.List;
 
 public class Module {
     protected static final MinecraftClient mc = MinecraftClient.getInstance();
-    private String name;
-    private Category category;
+    private final String name;
+    private final Category category;
     private boolean toggled;
     private int key;
-    public List<Setting> settings = new ArrayList<>();
+    public final List<Setting> settings = new ArrayList<>();
 
     public Module(String name, Category category, int key) {
         this.name = name;
@@ -21,19 +21,38 @@ public class Module {
         this.toggled = false;
     }
 
-    public String getName() { return name; }
-    public Category getCategory() { return category; }
-    public boolean isToggled() { return toggled; }
-    public int getKey() { return key; }
-    public void setKey(int key) { this.key = key; }
+    public String getName() {
+        return name;
+    }
 
-    public void toggle() {
-        this.toggled = !this.toggled;
+    public Category getCategory() {
+        return category;
+    }
+
+    public boolean isToggled() {
+        return toggled;
+    }
+
+    public int getKey() {
+        return key;
+    }
+
+    public void setKey(int key) {
+        this.key = key;
+    }
+
+    public void setToggled(boolean state) {
+        if (this.toggled == state) return;
+        this.toggled = state;
         if (this.toggled) {
             onEnable();
         } else {
             onDisable();
         }
+    }
+
+    public void toggle() {
+        setToggled(!this.toggled);
     }
 
     public void onEnable() {}

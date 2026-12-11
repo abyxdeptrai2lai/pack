@@ -8,14 +8,17 @@ public class RotationUtils {
     private static final MinecraftClient mc = MinecraftClient.getInstance();
 
     public static float[] getRotations(Entity target) {
-        if (mc.player == null || target == null) return new float[]{0, 0};
-        Vec3d diff = target.getPos().add(0, target.getHeight() / 2, 0)
-                .subtract(mc.player.getPos().add(0, mc.player.getEyeHeight(mc.player.getPose()), 0));
-        double distance = Math.sqrt(diff.x * diff.x + diff.z * diff.z);
-        float yaw = (float) (Math.atan2(diff.z, diff.x) * (180 / Math.PI)) - 90;
-        float pitch = (float) (-(Math.atan2(diff.y, distance) * (180 / Math.PI)));
-        return new float[]{mc.player.getYaw() + wrapDegrees(yaw - mc.player.getYaw()), 
-                           mc.player.getPitch() + wrapDegrees(pitch - mc.player.getPitch())};
+        if (mc.player == null || target == null) return new float[]{0f, 0f};
+        Vec3d eyePos = mc.player.getEyePos();
+        Vec3d targetPos = target.getPos().add(0, target.getHeight() * 0.65, 0);
+        Vec3d diff = targetPos.subtract(eyePos);
+        double horiz = Math.hypot(diff.x, diff.z);
+        float yaw = (float) Math.toDegrees(Math.atan2(diff.z, diff.x)) - 90.0f;
+        float pitch = (float) -Math.toDegrees(Math.atan2(diff.y, horiz));
+        return new float[]{
+            mc.player.getYaw() + wrapDegrees(yaw - mc.player.getYaw()),
+            mc.player.getPitch() + wrapDegrees(pitch - mc.player.getPitch())
+        };
     }
 
     public static float wrapDegrees(float degrees) {
